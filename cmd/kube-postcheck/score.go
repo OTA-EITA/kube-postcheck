@@ -143,7 +143,7 @@ func loadPaths(paths []string, stdin io.Reader) (workload.Set, error) {
 			if path != p && !strings.HasSuffix(path, ".yaml") && !strings.HasSuffix(path, ".yml") {
 				return nil
 			}
-			data, err := os.ReadFile(path) // #nosec G304 -- walking user-specified manifests is the purpose of the command
+			data, err := os.ReadFile(path) // #nosec G304 G122 -- walking user-specified manifests is the purpose of the command
 			if err != nil {
 				return err
 			}
